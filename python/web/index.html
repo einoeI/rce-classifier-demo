@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RCE Live Demo - Python backend</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+
+  <h1>RCE Live Demo - Restricted Coulomb Energy</h1>
+  <div class="sub">
+    Click the canvas to add training points. Press
+    <b>Step</b> to walk through the algorithm one sample at a time, or
+    <b>Run all</b> for the full trace.
+  </div>
+
+  <div class="app">
+
+    <div class="panel">
+
+      <fieldset>
+        <legend>Class</legend>
+        <div class="row" id="classButtons">
+          <button class="cls-btn toggle on" data-cls="0"><span class="swatch A"></span>A</button>
+          <button class="cls-btn toggle"    data-cls="1"><span class="swatch B"></span>B</button>
+          <button class="cls-btn toggle"    data-cls="2"><span class="swatch C"></span>C</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Mode</legend>
+        <div class="row">
+          <button class="toggle on" id="modeAdd">Add training</button>
+          <button class="toggle"    id="modeTest">Test point</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hyperparameters</legend>
+        <div class="row">
+          <span class="label">&lambda;<sub>0</sub></span>
+          <input id="lambda0" type="range" min="0.02" max="3.0" step="0.01" value="0.18">
+          <span class="val" id="lambda0V">0.18</span>
+        </div>
+        <div class="row">
+          <span class="label">&epsilon;</span>
+          <input id="epsilon" type="range" min="0.001" max="0.10" step="0.001" value="0.005">
+          <span class="val" id="epsilonV">0.005</span>
+        </div>
+        <div class="sub" style="font-size:11px; margin-top:4px;">
+          Changing either resets the trained model but keeps your data.
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Predefined demo</legend>
+        <div class="row">
+          <select id="demoSelect">
+            <option value="two_blobs">Two blobs (clean separation)</option>
+            <option value="three_classes">Three classes (overlapping)</option>
+            <option value="xor_like">XOR-like (4 clusters, 2 classes)</option>
+            <option value="iris_2d_worked_example">Iris worked example (slides &sect;6)</option>
+          </select>
+        </div>
+        <div class="row">
+          <button class="primary" id="loadDemo" style="flex:1;">Load demo</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Training</legend>
+        <div class="row">
+          <button id="step" style="flex:1;">&#9655; Step</button>
+          <button id="runAll" style="flex:1;" class="primary">&#9655;&#9655; Run all</button>
+        </div>
+        <div class="row">
+          <button id="resetTraining" style="flex:1;">&#8635; Reset training</button>
+          <button id="clearAll" style="flex:1;">&#10006; Clear data</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Last event</legend>
+        <div id="eventLine" class="event-line">
+          <span class="noop">(idle - press Step or Run all)</span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Stats</legend>
+        <div class="stats">
+          <div class="box"><span>prototypes</span><b id="statProtos">0</b></div>
+          <div class="box"><span>training pts</span><b id="statPoints">0</b></div>
+          <div class="box"><span>epochs</span><b id="statEpochs">0</b></div>
+          <div class="box"><span>commits</span><b id="statCommits">0</b></div>
+          <div class="box"><span>shrinks</span><b id="statShrinks">0</b></div>
+          <div class="box"><span>status</span><b id="statStatus">idle</b></div>
+        </div>
+      </fieldset>
+
+    </div><!-- /.panel -->
+
+    <div>
+      <canvas id="canvas" width="760" height="540"></canvas>
+      <div id="banner" class="banner idle">IDLE - switch to Test point and click the canvas to predict.</div>
+      <div class="legend">
+        <span class="item"><span class="swatch A"></span> class A</span>
+        <span class="item"><span class="swatch B"></span> class B</span>
+        <span class="item"><span class="swatch C"></span> class C</span>
+        <span class="item">+ prototype center</span>
+        <span class="item">&#9711; hypersphere &lambda;<sub>j</sub></span>
+        <span class="item">&#10024; just-affected prototype (yellow ring)</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>
